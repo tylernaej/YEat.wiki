@@ -17,7 +17,7 @@ store = {
             },
             Images: [
                 array of images uploaded to a group
-            ]
+            ],
         }
     },
     reviews: {
@@ -28,7 +28,10 @@ store = {
             },
             Reviewer: {
                 userData for the User who created the review
-            }
+            },
+            Images: [
+                array of images associated with the review
+            ]
         }
     },
 }
