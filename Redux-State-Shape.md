@@ -18,6 +18,9 @@ store = {
             Images: [
                 array of images uploaded to a group
             ],
+            Amenities: {
+                amenityData
+            }
         }
     },
     reviews: {
