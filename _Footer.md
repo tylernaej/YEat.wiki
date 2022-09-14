@@ -1,4 +1,4 @@
-```
+```js
 store = {
     session: {
         user: {
