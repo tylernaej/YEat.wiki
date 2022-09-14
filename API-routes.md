@@ -304,37 +304,37 @@ Returns the details of a spot specified by its id
   * Body:
 
     ```json
+    {
+      "id": 1,
+      "ownerId": 1,
+      "address": "random address"
+      "city": "random city",
+      "state": "random state",
+      "country": "random country",
+      "zipcode": 11111
+      "lat": 40,
+      "lng": 40,
+      "name": "name of place",
+      "description": "description of business",
+      "priceRange": 3,
+      "category": 1,
+      "createdAt": "date"
+      "updatedAt": "date",
+      "previewImage": "image url",
+      "numReviews": 3,
+      "avgStarRating": 5
+      "Images": [
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "random address"
-          "city": "random city",
-          "state": "random state",
-          "country": "random country",
-          "zipcode": 11111
-          "lat": 40,
-          "lng": 40,
-          "name": "name of place",
-          "description": "description of business",
-          "priceRange": 3,
-          "category": 1,
-          "createdAt": "date"
-          "updatedAt": "date",
-          "previewImage": "image url",
-          "numReviews": 3,
-          "avgStarRating": 5
-          "Images": [
-            {
-              "id": 1,
-              "imageableId": 1,
-              "url": "image url"
-            }
-          ],
-         "Owner": {
-           "id": 1,
-           "firstName": "firstName",
-           "lastName": "lastName"
-         }
+          "imageableId": 1,
+          "url": "image url"
         }
-        ```      
+      ],
+      "Owner": {
+        "id": 1,
+        "firstName": "firstName",
+        "lastName": "lastName"
+       }
+     }
+     ```      
         
