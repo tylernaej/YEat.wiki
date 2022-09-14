@@ -202,3 +202,46 @@ user's information.
       }
     }
     ```
+
+## FEATURE 1: BUSINESSES FEATURE
+
+## Get all Businesses
+
+Return all businesses
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /businesses?
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers: 
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Businesses":[
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "random address"
+          "city": "random city",
+          "state": "random state",
+          "country": "random country",
+          "zipcode": zipcode
+          "lat": lat,
+          "lng": lng,
+          "name": "name of place",
+          "description": "description of business",
+          "priceRange": prince range,
+          "category": 1,
+          "createdAt": "date"
+          "updatedAt": "date",
+          "previewImage": "image url"
+         }
+        ]
+       }  
+    ```
