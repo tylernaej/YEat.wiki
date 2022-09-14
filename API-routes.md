@@ -43,7 +43,7 @@ Returns information about the current user that is logged in.
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /users/current
+  * URL: /api/session
   * Body: none
 
 * Successful Response
@@ -70,7 +70,7 @@ information.
 * Require Authentication: false
 * Request
   * Method: POST
-  * URL: /user/login
+  * URL: /api/session
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -137,7 +137,7 @@ user's information.
 * Require Authentication: false
 * Request
   * Method: /POST
-  * URL: /register
+  * URL: /api/users
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -212,7 +212,7 @@ Return all businesses
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /businesses?
+  * URL: /api/businesses
   * Body: none
 
 * Successful Response
@@ -253,7 +253,7 @@ Returns all Businesses owned by the current user
 * Require Authentication: True
 * Request
   * Method: GET
-  * URL: /user/current/businesses?
+  * URL: /api/businesses/current
   * Body: none
 
 * Successful Response 
@@ -287,14 +287,14 @@ Returns all Businesses owned by the current user
        }  
     ```
 
-### Get details of a Spot from an id
+### Get details of a Business from an id
 
 Returns the details of a spot specified by its id
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /businesses/:businessesId/info
+  * URL: /api/businesses/:businessesId
   * Body: none
 
 * Successful Response
@@ -337,7 +337,7 @@ Returns the details of a spot specified by its id
        }
      }
      ```      
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -347,5 +347,306 @@ Returns the details of a spot specified by its id
     {
       "message": "Business could not be found",
       "statusCode": 404
+    }
+    ```
+
+### Create a Business
+
+Create and return a spot
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/spots
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "zipcode": "zip"
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "priceRange": 123
+      "email": "email@email"
+      "phoneNumber": "phone number"
+      "websiteUrl": "website.com"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "ownerId": 1
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "zipcode": "zip"
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "priceRange": 123
+      "email": "email@email"
+      "phoneNumber": "phone number"
+      "websiteUrl": "website.com"
+      "createdAt": "date"
+      "updatedAt": "date"
+    }
+    ```
+
+* Error Response: Body validation error
+   * Status Code: 400
+   * Headers:
+      * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400
+      "errors": {
+        "address": "is required",
+        "city": "is required",
+        "state": "is required",
+        "country": "is required",
+        "zipcode": "is required",
+        "lat": "is not valid",
+        "lng": "is not valid",
+        "name": "Must be less than 30",
+        "description": "is required",
+        "priceRange": "is required"
+        "email": "is required"
+        "phoneNumber": "is required"
+        "websiteUrl": "is required"
+      }
+    }
+    ```
+
+### Add an Image to a Business based on the Businesses' id
+
+Create and return a new image for a business specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/businesses/:businessId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url",
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+### Edit Business
+
+Edit and return an existing Business
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/businesses/:businessId
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "zipcode": "zip"
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "priceRange": 123
+      "email": "email@email"
+      "phoneNumber": "phone number"
+      "websiteUrl": "website.com"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "ownerId": 1
+      "address": "123 Disney Lane",
+      "city": "San Francisco",
+      "state": "California",
+      "country": "United States of America",
+      "zipcode": "zip"
+      "lat": 37.7645358,
+      "lng": -122.4730327,
+      "name": "App Academy",
+      "description": "Place where web developers are created",
+      "priceRange": 123
+      "email": "email@email"
+      "phoneNumber": "phone number"
+      "websiteUrl": "website.com"
+      "createdAt": "date"
+      "updatedAt": "date"
+    }
+    ```
+
+* Error Response: Body validation error
+   * Status Code: 400
+   * Headers:
+      * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Validation error",
+      "statusCode": 400
+      "errors": {
+        "address": "is required",
+        "city": "is required",
+        "state": "is required",
+        "country": "is required",
+        "zipcode": "is required",
+        "lat": "is not valid",
+        "lng": "is not valid",
+        "name": "Must be less than 30",
+        "description": "is required",
+        "priceRange": "is required"
+        "email": "is required"
+        "phoneNumber": "is required"
+        "websiteUrl": "is required"
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Delete a Business
+
+Delete an existing Business
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/business/:businessId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Spot couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## FEATURE 2: REVIEWS
+
+### Get all Reviews by Business Id
+
+Returns all reviews by Business
+
+Returns all the reviews that belong to a spot specified by id.
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /api/business/:businessId/reviews
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "spotId": 1,
+          "review": "This was an awesome spot!",
+          "stars": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "John",
+            "lastName": "Smith"
+          },
+          "Images": [
+            {
+              "id": 1,
+              "imageableId": 1,
+              "url": "image url"
+            }
+          ],
+        }
+      ]
     }
     ```
