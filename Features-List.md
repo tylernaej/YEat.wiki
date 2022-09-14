@@ -1,6 +1,3 @@
-
-![image (4)](https://user-images.githubusercontent.com/75222415/190277811-3a5a9ec8-d703-4e80-aeb5-c5a359e7028f.png)
-
 | Features | Create | Read | Update | Delete |
 | ----- | ----- | ----- | ----- | ----- |
 | Businesses | x | x | x | x |
