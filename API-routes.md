@@ -94,7 +94,7 @@ information.
       "firstName": "John",
       "lastName": "Smith",
       "email": "john.smith@gmail.com",
-      "display_picture": "image_url" (not sure),
+      "display_picture": "image_url", //(not sure)
       "token": ""
     }
     ```
