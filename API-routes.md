@@ -213,6 +213,13 @@ Return all businesses
 * Request
   * Method: GET
   * URL: /api/businesses
+  * Query Parameters
+    * page: integer, minimum: 0, maximum: 10, default: 0
+    * size: integer, minimum: 0, maximum: 20, default: 20
+    * priceRange: integer, optional, minimum: 1, maximum: 4
+    * name: string, optional
+    * category: string, optional
+
   * Body: none
 
 * Successful Response
@@ -240,7 +247,6 @@ Return all businesses
           "category": 1,
           "createdAt": "date"
           "updatedAt": "date",
-          "previewImage": "image url"
          }
         ]
        }  
@@ -281,7 +287,6 @@ Returns all Businesses owned by the current user
           "category": 1,
           "createdAt": "date"
           "updatedAt": "date",
-          "previewImage": "image url"
          }
         ]
        }  
@@ -289,7 +294,7 @@ Returns all Businesses owned by the current user
 
 ### Get details of a Business from an id
 
-Returns the details of a spot specified by its id
+Returns the details of a Business specified by its id
 
 * Require Authentication: false
 * Request
@@ -320,7 +325,6 @@ Returns the details of a spot specified by its id
       "category": 1,
       "createdAt": "date"
       "updatedAt": "date",
-      "previewImage": "image url",
       "numReviews": 3,
       "avgStarRating": 5
       "Images": [
@@ -352,7 +356,7 @@ Returns the details of a spot specified by its id
 
 ### Create a Business
 
-Create and return a spot
+Create and return a Business
 
 * Require Authentication: true
 * Request
@@ -436,36 +440,7 @@ Create and return a spot
     }
     ```
 
-### Add an Image to a Business based on the Businesses' id
 
-Create and return a new image for a business specified by id.
-
-* Require Authentication: true
-* Request
-  * Method: POST
-  * URL: /api/businesses/:businessId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-    }
-    ```
-
-* Error response: Couldn't find a Business with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Business couldn't be found",
-      "statusCode": 404
-    }
-    ```
 ### Edit Business
 
 Edit and return an existing Business
@@ -590,7 +565,7 @@ Delete an existing Business
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -598,7 +573,7 @@ Delete an existing Business
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Business couldn't be found",
       "statusCode": 404
     }
     ```
@@ -609,7 +584,7 @@ Delete an existing Business
 
 Returns all reviews by Business
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a Business specified by id.
 
 * Require Authentication: false
 * Request
@@ -630,7 +605,7 @@ Returns all the reviews that belong to a spot specified by id.
           "id": 1,
           "userId": 1,
           "businessId": 1,
-          "review": "This was an awesome spot!",
+          "review": "This was an awesome Business!",
           "stars": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36" ,
@@ -659,14 +634,14 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Business couldn't be found",
       "statusCode": 404
     }
     ```
 
 ### Create a Review for a Business based of business id
 
-Create and return a new review for a spot specified by id
+Create and return a new review for a Business specified by id
 
 * Require Authentication: true
 * Request
@@ -678,7 +653,7 @@ Create and return a new review for a spot specified by id
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Business!",
       "stars": 5,
     }
     ```
@@ -694,7 +669,7 @@ Create and return a new review for a spot specified by id
       "id": 1,
       "userId": 1,
       "businessId": 1,
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Business!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
@@ -718,7 +693,7 @@ Create and return a new review for a spot specified by id
     }
     ```
 
-* Error response: Couldn't find a Spot with the specified id
+* Error response: Couldn't find a Business with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -726,7 +701,7 @@ Create and return a new review for a spot specified by id
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Business couldn't be found",
       "statusCode": 404
     }
     ```
@@ -739,69 +714,11 @@ Create and return a new review for a spot specified by id
 
     ```json
     {
-      "message": "User already has a review for this spot",
+      "message": "User already has a review for this Business",
       "statusCode": 403
     }
     ```
 
-### Add an Image to a Review based on the Review's id
-
-Create and return a new image for a review specified by id.
-
-* Require Authentication: true
-* Require proper authorization: Review must belong to the current user
-* Request
-  * Method: POST
-  * URL: /api/reviews/:reviewId/images
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "url": "image url",
-    }
-
-* Successful Response
-  * Status Code: 200
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "id": 1,
-      "reviewId": 1,
-      "url": "image url",
-    }
-    ```
-
-* Error response: Couldn't find a Review with the specified id
-  * Status Code: 404
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Review couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-* Error response: Cannot add any more images because there is a maximum of 10
-  images per resource
-  * Status Code: 403
-  * Headers:
-    * Content-Type: application/json
-  * Body:
-
-    ```json
-    {
-      "message": "Maximum number of images for this resource was reached",
-      "statusCode": 403
-    }
-    ```
 
 ### Edit a Review
 
@@ -819,7 +736,7 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Business!",
       "stars": 5,
     }
     ```
@@ -835,7 +752,7 @@ Update and return an existing review.
       "id": 1,
       "userId": 1,
       "businessId": 1,
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome Business!",
       "stars": 5,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-20 10:06:40"
@@ -905,6 +822,134 @@ Delete an existing review.
     ```json
     {
       "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Add an Image to a Business based on the Businesses' id
+
+Create and return a new image for a business specified by id.
+
+* Require Authentication: true
+* Request
+  * Method: POST
+  * URL: /api/businesses/:businessId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url",
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Add an Image to a Review based on the Review's id
+
+Create and return a new image for a review specified by id.
+
+* Require Authentication: true
+* Require proper authorization: Review must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/reviews/:reviewId/images
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "url": "image url",
+    }
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "id": 1,
+      "reviewId": 1,
+      "url": "image url",
+    }
+    ```
+
+* Error response: Couldn't find a Review with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+* Error response: Cannot add any more images because there is a maximum of 10
+  images per resource
+  * Status Code: 403
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached",
+      "statusCode": 403
+    }
+    ```
+
+
+### Delete an Image by Id
+
+Delete an existing image.
+
+* Require Authentication: true
+* Require proper authorization: Image must belong to the current user
+* Request
+  * Method: DELETE
+  * URL: /api/images/:imageId
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+* Error response: Couldn't find an Image with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Image couldn't be found",
       "statusCode": 404
     }
     ```
