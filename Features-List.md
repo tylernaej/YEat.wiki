@@ -1,3 +1,7 @@
+
+![image (4)](https://user-images.githubusercontent.com/75222415/190277811-3a5a9ec8-d703-4e80-aeb5-c5a359e7028f.png)
+
+
 # User Authentication
 
 * New users can create an account with their first and last name, username, email, and password. The email and username must be unique from existing users. Upon submitting a form with invalid information, the user will be prompted to make corrections. 
