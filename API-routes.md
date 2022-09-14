@@ -337,4 +337,15 @@ Returns the details of a spot specified by its id
        }
      }
      ```      
-        
+* Error response: Couldn't find a Spot with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business could not be found",
+      "statusCode": 404
+    }
+    ```
