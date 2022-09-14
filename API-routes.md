@@ -334,6 +334,25 @@ Returns the details of a Business specified by its id
           "url": "image url"
         }
       ],
+      "Amenities": [
+        {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 
+          "Delivery":
+          "Reservations":
+          "Vegetarian-friendly":
+          "Accepts Credit Cards"
+          "Accepts Apple Pay"
+          "Accepts Android Pay"
+          "Public Restrooms"
+          "Kid friendly"
+          "Outdoor seating"
+          "Large-group friendly"
+          "Offers Catering"
+          "Wheelchair accessible"
+        }
+      ],
       "Owner": {
         "id": 1,
         "firstName": "firstName",
