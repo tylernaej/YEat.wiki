@@ -231,12 +231,12 @@ Return all businesses
           "city": "random city",
           "state": "random state",
           "country": "random country",
-          "zipcode": zipcode
-          "lat": lat,
-          "lng": lng,
+          "zipcode": 11111
+          "lat": 40,
+          "lng": 40,
           "name": "name of place",
           "description": "description of business",
-          "priceRange": prince range,
+          "priceRange": 3,
           "category": 1,
           "createdAt": "date"
           "updatedAt": "date",
