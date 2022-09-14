@@ -245,3 +245,96 @@ Return all businesses
         ]
        }  
     ```
+
+### Businesses owned by Current User
+
+Returns all Businesses owned by the current user
+
+* Require Authentication: True
+* Request
+  * Method: GET
+  * URL: /user/current/businesses?
+  * Body: none
+
+* Successful Response 
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "Businesses":[
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "random address"
+          "city": "random city",
+          "state": "random state",
+          "country": "random country",
+          "zipcode": 11111
+          "lat": 40,
+          "lng": 40,
+          "name": "name of place",
+          "description": "description of business",
+          "priceRange": 3,
+          "category": 1,
+          "createdAt": "date"
+          "updatedAt": "date",
+          "previewImage": "image url"
+         }
+        ]
+       }  
+    ```
+
+### Get details of a Spot from an id
+
+Returns the details of a spot specified by its id
+
+* Require Authentication: false
+* Request
+  * Method: GET
+  * URL: /businesses/:businessesId/info
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "random address"
+          "city": "random city",
+          "state": "random state",
+          "country": "random country",
+          "zipcode": 11111
+          "lat": 40,
+          "lng": 40,
+          "name": "name of place",
+          "description": "description of business",
+          "priceRange": 3,
+          "category": 1,
+          "createdAt": "date"
+          "updatedAt": "date",
+          "previewImage": "image url",
+          "numReviews": 3,
+          "avgStarRating": 5
+          "Images": [
+            {
+              "id": 1,
+              "imageableId": 1,
+              "url": "image url"
+            }
+          ],
+         "Owner": {
+           "id": 1,
+           "firstName": "firstName",
+           "lastName": "lastName"
+         }
+        }
+        ```      
+        
