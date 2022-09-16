@@ -1,6 +1,6 @@
-# Yelp Clone
+# YEat
 
-Yelp Clone is a website clone, inspired by [Yelp](https://www.yelp.com/). 
+YEat is a website clone, inspired by [Yelp](https://www.yelp.com/). 
 
 ## Wiki Link
 - [API routes](https://github.com/tylernaej/YelpClone/wiki/API-routes)
