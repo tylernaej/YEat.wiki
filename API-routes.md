@@ -596,6 +596,227 @@ Delete an existing Business
       "statusCode": 404
     }
     ```
+## FEATURE 3: Amenities
+
+### Get all Amenities available
+
+Get all amenity options available.
+
+* Require Authentication: true
+* Request
+  * Method: GET
+  * URL: /api/amenities
+  * Body: None
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+       amenities: [
+          "Free-wifi",
+          "Take-out",
+          "Dine-in",
+          "Delivery",
+          "Reservations",
+          "Vegetarian-friendly",
+          "Accepts Credit Cards",
+          "Accepts Android Pay",
+          "Public Restrooms",
+          "Kid friendly",
+          "Outdoor seating",
+          "Large-group friendly",
+          "Offers Catering",
+          "Wheelchair accessible"
+        ]
+    }
+    ```
+
+### Get Amenities by business Id
+
+Get amenities of a business.
+
+* Request
+  * Method: GET
+  * URL: /api/business/:businessId/amenities
+  * Body: None
+  
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 1
+          "Delivery":1
+          "Reservations":1
+          "Vegetarian-friendly":1
+          "Accepts Credit Cards":1
+          "Accepts Android Pay":1
+          "Public Restrooms":1
+          "Kid friendly":1
+          "Outdoor seating":1
+          "Large-group friendly":1
+          "Offers Catering":1
+          "Wheelchair accessible":1
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+
+### Create Amenities by business Id
+
+Add amenities to a business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: POST
+  * URL: /api/business/:businessId/amenities
+  * Body:
+    ```json
+    {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 1
+          "Delivery":1
+          "Reservations":1
+          "Vegetarian-friendly":1
+          "Accepts Credit Cards":1
+          "Accepts Apple Pay":1
+          "Accepts Android Pay":1
+          "Public Restrooms":1
+          "Kid friendly":1
+          "Outdoor seating":1
+          "Large-group friendly":1
+          "Offers Catering":1
+          "Wheelchair accessible":1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 1
+          "Delivery":1
+          "Reservations":1
+          "Vegetarian-friendly":1
+          "Accepts Credit Cards":1
+          "Accepts Apple Pay":1
+          "Accepts Android Pay":1
+          "Public Restrooms":1
+          "Kid friendly":1
+          "Outdoor seating":1
+          "Large-group friendly":1
+          "Offers Catering":1
+          "Wheelchair accessible":1
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+### Update Amenities by business Id
+
+Update amenities to a business.
+
+* Require Authentication: true
+* Require proper authorization: Business must belong to the current user
+* Request
+  * Method: PUT
+  * URL: /api/business/:businessId/amenities
+  * Body:
+    ```json
+    {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 1
+          "Delivery":1
+          "Reservations":1
+          "Vegetarian-friendly":1
+          "Accepts Credit Cards":1
+          "Accepts Apple Pay":1
+          "Accepts Android Pay":1
+          "Public Restrooms":1
+          "Kid friendly":1
+          "Outdoor seating":1
+          "Large-group friendly":1
+          "Offers Catering":1
+          "Wheelchair accessible":1
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+          "Free-wifi": 1,
+          "Take-out": 1,
+          "Dine-in": 1
+          "Delivery":1
+          "Reservations":1
+          "Vegetarian-friendly":1
+          "Accepts Credit Cards":1
+          "Accepts Apple Pay":1
+          "Accepts Android Pay":1
+          "Public Restrooms":1
+          "Kid friendly":1
+          "Outdoor seating":1
+          "Large-group friendly":1
+          "Offers Catering":1
+          "Wheelchair accessible":1
+    }
+    ```
+
+* Error response: Couldn't find a Business with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Business couldn't be found",
+      "statusCode": 404
+    }
 
 ## FEATURE 2: REVIEWS
 
