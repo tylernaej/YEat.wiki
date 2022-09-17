@@ -605,7 +605,7 @@ Delete an existing Business
       "statusCode": 404
     }
     ```
-## FEATURE 3: Amenities
+## FEATURE 2: Amenities
 
 ### Get all Amenities available
 
@@ -661,6 +661,7 @@ Get amenities of a business.
 
     ```json
     {
+       amenities: [
           "Free-wifi": 1,
           "Take-out": 1,
           "Dine-in": 1
@@ -675,6 +676,7 @@ Get amenities of a business.
           "Large-group friendly":1
           "Offers Catering":1
           "Wheelchair accessible":1
+        ]
     }
     ```
 
@@ -827,7 +829,7 @@ Update amenities to a business.
       "statusCode": 404
     }
 
-## FEATURE 2: REVIEWS
+## FEATURE 3: REVIEWS
 
 ### Get all Reviews by Business Id
 
