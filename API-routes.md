@@ -357,7 +357,16 @@ Returns the details of a Business specified by its id
         "id": 1,
         "firstName": "firstName",
         "lastName": "lastName"
-       }
+       },
+      "Reviews": [
+        {
+          "businessId": 1
+          "id": 1
+          "rating": 5
+          "review": "review info"
+          "userId": 1
+        }
+       ]
      }
      ```      
 * Error response: Couldn't find a Business with the specified id
