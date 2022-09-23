@@ -19,9 +19,4 @@ YEat is a website clone, inspired by [Yelp](https://www.yelp.com/).
 - HTML
 - CSS
 
-# TODO List
-- Businesses
-- Search / Filter of Businesses
-- Reviews of a business
-- Map
 
